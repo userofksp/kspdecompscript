@@ -1,0 +1,405 @@
+Index: kspdecompscript/myproj/SpaceCenterBuilding.cs
+===================================================================
+--- kspdecompscript.orig/myproj/SpaceCenterBuilding.cs
++++ kspdecompscript/myproj/SpaceCenterBuilding.cs
+@@ -909,15 +909,4 @@ public class SpaceCenterBuilding : MonoB
+ 		}
+ 	}
+ 
+-	[SpecialName]
+-	string ITooltipController.get_name()
+-	{
+-		return base.name;
+-	}
+-
+-	[SpecialName]
+-	void ITooltipController.set_name(string value)
+-	{
+-		base.name = value;
+-	}
+ }
+Index: kspdecompscript/myproj/SpaceCenterCamera2.cs
+===================================================================
+--- kspdecompscript.orig/myproj/SpaceCenterCamera2.cs
++++ kspdecompscript/myproj/SpaceCenterCamera2.cs
+@@ -438,9 +438,5 @@ public class SpaceCenterCamera2 : MonoBe
+ 		return false;
+ 	}
+ 
+-	[SpecialName]
+-	bool IKSPCamera.get_enabled()
+-	{
+-		return base.enabled;
+-	}
++
+ }
+Index: kspdecompscript/myproj/Assembly-CSharp-cleaned.csproj
+===================================================================
+--- kspdecompscript.orig/myproj/Assembly-CSharp-cleaned.csproj
++++ kspdecompscript/myproj/Assembly-CSharp-cleaned.csproj
+@@ -2,7 +2,7 @@
+   <PropertyGroup>
+     <AssemblyName>Assembly-CSharp</AssemblyName>
+     <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+-    <TargetFramework>net40</TargetFramework>
++    <TargetFramework>net45</TargetFramework>
+   </PropertyGroup>
+   <PropertyGroup>
+     <LangVersion>7.3</LangVersion>
+@@ -11,6 +11,14 @@
+   <PropertyGroup />
+   <ItemGroup />
+   <ItemGroup>
++<!--
++   <Reference Include="mscorlib">
++       <HintPath>../ksp/KSP_x64_Data/Managed/mscorlib.dll</HintPath>
++    </Reference>
++-->
++    <Reference Include="UnityEngine">
++     <HintPath>../ksp/KSP_x64_Data/Managed/UnityEngine.dll</HintPath>
++    </Reference>
+     <Reference Include="UnityEngine.CoreModule">
+       <HintPath>../ksp/KSP_x64_Data/Managed/UnityEngine.CoreModule.dll</HintPath>
+     </Reference>
+@@ -41,9 +49,14 @@
+     <Reference Include="UnityEngine.UnityWebRequestModule">
+       <HintPath>../ksp/KSP_x64_Data/Managed/UnityEngine.UnityWebRequestModule.dll</HintPath>
+     </Reference>
++    <!--
+     <Reference Include="System.Core">
+       <HintPath>../ksp/KSP_x64_Data/Managed/System.Core.dll</HintPath>
+     </Reference>
++    -->
++     <Reference Include="System.Core"/>
++    <!-- -->
++
+     <Reference Include="KSPAssets">
+       <HintPath>../ksp/KSP_x64_Data/Managed/KSPAssets.dll</HintPath>
+     </Reference>
+@@ -99,4 +112,4 @@
+       <HintPath>../ksp/KSP_x64_Data/Managed/UnityEngine.VRModule.dll</HintPath>
+     </Reference>
+   </ItemGroup>
+-</Project>
+\ No newline at end of file
++</Project>
+Index: kspdecompscript/myproj/FlightCamera.cs
+===================================================================
+--- kspdecompscript.orig/myproj/FlightCamera.cs
++++ kspdecompscript/myproj/FlightCamera.cs
+@@ -1180,9 +1180,4 @@ public class FlightCamera : MonoBehaviou
+ 		}
+ 	}
+ 
+-	[SpecialName]
+-	bool IKSPCamera.get_enabled()
+-	{
+-		return base.enabled;
+-	}
+ }
+Index: kspdecompscript/myproj/KerbalSeat.cs
+===================================================================
+--- kspdecompscript.orig/myproj/KerbalSeat.cs
++++ kspdecompscript/myproj/KerbalSeat.cs
+@@ -310,10 +310,4 @@ public class KerbalSeat : PartModule, IC
+ 	{
+ 		return occupant == null;
+ 	}
+-
+-	[SpecialName]
+-	string ICommNetControlSource.get_name()
+-	{
+-		return base.name;
+-	}
+ }
+Index: kspdecompscript/myproj/ModuleCommand.cs
+===================================================================
+--- kspdecompscript.orig/myproj/ModuleCommand.cs
++++ kspdecompscript/myproj/ModuleCommand.cs
+@@ -705,10 +705,4 @@ public class ModuleCommand : PartModule,
+ 		cacheAutoLOC_217517 = Localizer.Format("#autoLOC_217517");
+ 		cacheAutoLOC_6003031 = Localizer.Format("#autoLoc_6003031");
+ 	}
+-
+-	[SpecialName]
+-	string ICommNetControlSource.get_name()
+-	{
+-		return base.name;
+-	}
+ }
+Index: kspdecompscript/myproj/ModuleGroundExpControl.cs
+===================================================================
+--- kspdecompscript.orig/myproj/ModuleGroundExpControl.cs
++++ kspdecompscript/myproj/ModuleGroundExpControl.cs
+@@ -401,10 +401,4 @@ public class ModuleGroundExpControl : Mo
+ 		cacheAutoLOC_7001411 = Localizer.Format("#autoLOC_7001411");
+ 		cacheAutoLOC_8002233 = Localizer.Format("#autoLOC_8002233");
+ 	}
+-
+-	[SpecialName]
+-	string ICommNetControlSource.get_name()
+-	{
+-		return base.name;
+-	}
+ }
+Index: kspdecompscript/myproj/PlanetariumCamera.cs
+===================================================================
+--- kspdecompscript.orig/myproj/PlanetariumCamera.cs
++++ kspdecompscript/myproj/PlanetariumCamera.cs
+@@ -582,10 +582,4 @@ public class PlanetariumCamera : MonoBeh
+ 		}
+ 		return nearestBody;
+ 	}
+-
+-	[SpecialName]
+-	bool IKSPCamera.get_enabled()
+-	{
+-		return base.enabled;
+-	}
+ }
+Index: kspdecompscript/myproj/SPHCamera.cs
+===================================================================
+--- kspdecompscript.orig/myproj/SPHCamera.cs
++++ kspdecompscript/myproj/SPHCamera.cs
+@@ -313,9 +313,4 @@ public class SPHCamera : MonoBehaviour,
+ 		return InputLockManager.IsUnlocked(ControlTypes.CAMERACONTROLS);
+ 	}
+ 
+-	[SpecialName]
+-	bool IKSPCamera.get_enabled()
+-	{
+-		return base.enabled;
+-	}
+ }
+Index: kspdecompscript/myproj/VABCamera.cs
+===================================================================
+--- kspdecompscript.orig/myproj/VABCamera.cs
++++ kspdecompscript/myproj/VABCamera.cs
+@@ -286,9 +286,4 @@ public class VABCamera : MonoBehaviour,
+ 		return InputLockManager.IsUnlocked(ControlTypes.CAMERACONTROLS);
+ 	}
+ 
+-	[SpecialName]
+-	bool IKSPCamera.get_enabled()
+-	{
+-		return base.enabled;
+-	}
+ }
+Index: kspdecompscript/myproj/A/-.cs
+===================================================================
+--- kspdecompscript.orig/myproj/A/-.cs
++++ kspdecompscript/myproj/A/-.cs
+@@ -21,9 +21,6 @@ namespace A
+ 			_001E = Assembly.Load(assemblyString);
+ 		}
+ 
+-		internal static void _0003()
+-		{
+-		}
+ 
+ 		private static Assembly _000D(object _001E, ResolveEventArgs _0003)
+ 		{
+Index: kspdecompscript/myproj/KSP.UI/UIRadioButton.cs
+===================================================================
+--- kspdecompscript.orig/myproj/KSP.UI/UIRadioButton.cs
++++ kspdecompscript/myproj/KSP.UI/UIRadioButton.cs
+@@ -291,17 +291,5 @@ namespace KSP.UI
+ 				PopOtherButtonsInGroup();
+ 			}
+ 		}
+-
+-		[SpecialName]
+-		string IRadioButton.get_name()
+-		{
+-			return base.name;
+-		}
+-
+-		[SpecialName]
+-		void IRadioButton.set_name(string value)
+-		{
+-			base.name = value;
+-		}
+ 	}
+ }
+Index: kspdecompscript/myproj/KSP.UI/PinnableTooltipController.cs
+===================================================================
+--- kspdecompscript.orig/myproj/KSP.UI/PinnableTooltipController.cs
++++ kspdecompscript/myproj/KSP.UI/PinnableTooltipController.cs
+@@ -57,17 +57,5 @@ namespace KSP.UI
+ 				OnDestroy();
+ 			}
+ 		}
+-
+-		[SpecialName]
+-		string ITooltipController.get_name()
+-		{
+-			return base.name;
+-		}
+-
+-		[SpecialName]
+-		void ITooltipController.set_name(string value)
+-		{
+-			base.name = value;
+-		}
+ 	}
+ }
+Index: kspdecompscript/myproj/UnityEngine.UI/BoxSlider.cs
+===================================================================
+--- kspdecompscript.orig/myproj/UnityEngine.UI/BoxSlider.cs
++++ kspdecompscript/myproj/UnityEngine.UI/BoxSlider.cs
+@@ -406,11 +406,5 @@ namespace UnityEngine.UI
+ 		{
+ 			eventData.useDragThreshold = false;
+ 		}
+-
+-		[SpecialName]
+-		Transform ICanvasElement.get_transform()
+-		{
+-			return base.transform;
+-		}
+ 	}
+ }
+Index: kspdecompscript/myproj/PreFlightTests/DesignConcernBase.cs
+===================================================================
+--- kspdecompscript.orig/myproj/PreFlightTests/DesignConcernBase.cs
++++ kspdecompscript/myproj/PreFlightTests/DesignConcernBase.cs
+@@ -10,7 +10,7 @@ namespace PreFlightTests
+ 
+ 		public event Callback<bool> TestResultChanged;
+ 
+-		private event Callback<bool> _0003
++		public event Callback<bool> testResultChanged
+ 		{
+ 			add
+ 			{
+Index: kspdecompscript/myproj/TMPro/TMP_InputField.cs
+===================================================================
+--- kspdecompscript.orig/myproj/TMPro/TMP_InputField.cs
++++ kspdecompscript/myproj/TMPro/TMP_InputField.cs
+@@ -3183,11 +3183,5 @@ namespace TMPro
+ 			}
+ 			textComponent.font = fontAsset;
+ 		}
+-
+-		[SpecialName]
+-		Transform ICanvasElement.get_transform()
+-		{
+-			return base.transform;
+-		}
+ 	}
+ }
+Index: kspdecompscript/myproj/KSP.UI/TooltipController.cs
+===================================================================
+--- kspdecompscript.orig/myproj/KSP.UI/TooltipController.cs
++++ kspdecompscript/myproj/KSP.UI/TooltipController.cs
+@@ -111,17 +111,5 @@ namespace KSP.UI
+ 		{
+ 			return true;
+ 		}
+-
+-		[SpecialName]
+-		string ITooltipController.get_name()
+-		{
+-			return base.name;
+-		}
+-
+-		[SpecialName]
+-		void ITooltipController.set_name(string value)
+-		{
+-			base.name = value;
+-		}
+ 	}
+ }
+Index: kspdecompscript/myproj/KSP.UI/UIRadioButtonColorChanger.cs
+===================================================================
+--- kspdecompscript.orig/myproj/KSP.UI/UIRadioButtonColorChanger.cs
++++ kspdecompscript/myproj/KSP.UI/UIRadioButtonColorChanger.cs
+@@ -157,17 +157,5 @@ namespace KSP.UI
+ 				PopOtherButtonsInGroup();
+ 			}
+ 		}
+-
+-		[SpecialName]
+-		string IRadioButton.get_name()
+-		{
+-			return base.name;
+-		}
+-
+-		[SpecialName]
+-		void IRadioButton.set_name(string value)
+-		{
+-			base.name = value;
+-		}
+ 	}
+ }
+Index: kspdecompscript/myproj/TMPro/TMP_Text.cs
+===================================================================
+--- kspdecompscript.orig/myproj/TMPro/TMP_Text.cs
++++ kspdecompscript/myproj/TMPro/TMP_Text.cs
+@@ -1957,7 +1957,7 @@ namespace TMPro
+ 					{
+ 						precision = text[i + 3] - 48;
+ 					}
+-					switch (text[i + 1])
++					switch ((int)text[i + 1])
+ 					{
+ 					case 48:
+ 						AddFloatToCharArray(arg0, ref index, precision);
+@@ -2014,7 +2014,7 @@ namespace TMPro
+ 			{
+ 				if (sourceText[i] == '\\' && i < sourceText.Length - 1)
+ 				{
+-					switch (sourceText[i + 1])
++					switch ((int)sourceText[i + 1])
+ 					{
+ 					case 116:
+ 						if (writeIndex == m_char_buffer.Length)
+@@ -2111,7 +2111,7 @@ namespace TMPro
+ 			{
+ 				if (sourceText[i] == '\\' && i < length - 1)
+ 				{
+-					switch (sourceText[i + 1])
++					switch ((int)sourceText[i + 1])
+ 					{
+ 					case 116:
+ 						if (writeIndex == m_char_buffer.Length)
+@@ -2208,7 +2208,7 @@ namespace TMPro
+ 			{
+ 				if (sourceText[i] == 92 && i < length - 1)
+ 				{
+-					switch (sourceText[i + 1])
++					switch ((int)sourceText[i + 1])
+ 					{
+ 					case 116:
+ 						if (writeIndex == m_char_buffer.Length)
+@@ -2377,7 +2377,7 @@ namespace TMPro
+ 			{
+ 				if (m_inputSource == TextInputSources.Text && sourceText[i] == '\\' && sourceText.Length > i + 1)
+ 				{
+-					switch (sourceText[i + 1])
++					switch ((int)sourceText[i + 1])
+ 					{
+ 					case 92:
+ 						if (m_parseCtrlCharacters && sourceText.Length > i + 2)
+@@ -2531,7 +2531,7 @@ namespace TMPro
+ 			{
+ 				if (m_parseCtrlCharacters && sourceText[i] == '\\' && sourceText.Length > i + 1)
+ 				{
+-					switch (sourceText[i + 1])
++					switch ((int)sourceText[i + 1])
+ 					{
+ 					case 92:
+ 						if (sourceText.Length > i + 2)
+Index: kspdecompscript/myproj/Expansions.Missions.Editor/MissionEditorLogic.cs
+===================================================================
+--- kspdecompscript.orig/myproj/Expansions.Missions.Editor/MissionEditorLogic.cs
++++ kspdecompscript/myproj/Expansions.Missions.Editor/MissionEditorLogic.cs
+@@ -1853,7 +1853,7 @@ namespace Expansions.Missions.Editor
+ 			goto IL_020e;
+ 			IL_0206:
+ 			bool num3;
+-			if (num3 != 0)
++			if (num3 != false)
+ 			{
+ 				OnRedo();
+ 			}
